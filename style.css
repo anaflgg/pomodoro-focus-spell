@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+      --bg:            #07050f;
+      --card-bg:       #130b22;
+      --gold:          #c9a227;
+      --gold-light:    #e8c55a;
+      --gold-dim:      rgba(201,162,39,0.13);
+      --purple:        #7b2ff7;
+      --purple-border: #4a2a8a;
+      --lavender:      #b8acd8;
+      --text-light:    #f0eaff;
+      --font-display:  'Cinzel Decorative', serif;
+      --font-title:    'Cinzel', serif;
+      --font-body:     'Lora', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    overflow-x: hidden;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    border: 1.5px solid var(--gold);
+    border-radius: 1.80rem;
+    width: 100%;
+    max-width: 460px;
+    padding: 2.5rem 2rem 2rem;
+    box-shadow: 0 0 60px rgba(201,162,39,0.10), 0 0 120px rgba(123,47,247,0.08), inset 0 1px 0 rgba(201,162,39,0.12);
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.card-header h1 {
+    font-family: var(--font-display);
+    font-size: 1.70rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 30px rgba(201,162,39,0.4);
+}
+
+.card-header .subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--lavender);
+    font-style: italic;
+    margin-bottom: 1.3rem;
+}
+
