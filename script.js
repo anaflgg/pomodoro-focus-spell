@@ -20,3 +20,72 @@ const desktopSpellsList = document.getElementById('desktop-spells-list');
 
 const toast = document.getElementById('toast');
 
+let isFocus = true;
+let isRunning = false;
+let intervalId = null;
+let timeLeft = 25 * 60;
+let totalTime = 25 * 60;
+let completedSessions = 0;
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+
+    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function startTimer() {
+    if (isRunning) return;
+    isRunning = true;
+    
+    intervalId = setInterval(function(){
+        timeLeft--;
+
+        timerDisplay.textContent = formatTime(timeLeft);
+
+        const pct = (timeLeft / totalTime) * 100;
+        progressFill.style.width = pct + '%';
+
+        if (timeLeft <= 0) {
+            clearInterval(intervalId);
+            isRunning = false;
+
+            if (isFocus) {
+                completedSessions++;
+                sessionCount.textContent = `Sessões completas: ${completedSessions} 🧙`;
+                isFocus = false;
+                timeLeft = 5 * 60;
+                totalTime = 5 * 60;
+                sessionLabel.textContent = 'Pausa Mágica';
+            } else {
+                isFocus = true;
+                timeLeft = 25 * 60;
+                totalTime = 25 * 60;
+                sessionLabel.textContent = 'Sessão de Foco';
+            }
+
+            startTimer();
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    if (!isRunning) return;
+    clearInterval(intervalId);
+    isRunning = false;
+}
+
+function resetTimer() {
+    clearInterval(intervalId);
+    isRunning = false;
+    isFocus = true;
+    timeLeft = 25 * 60;
+    totalTime = 25 * 60;
+    timerDisplay.textContent = formatTime(timeLeft);
+    sessionLabel.textContent = 'Sessão de Foco';
+    progressFill.style.width = '100%';
+}
+
+btnStart.addEventListener('click', startTimer);
+btnPause.addEventListener('click', pauseTimer);
+btnReset.addEventListener('click', resetTimer);
