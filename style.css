@@ -72,3 +72,23 @@ body {
     margin-bottom: 1.3rem;
 }
 
+#btn-spell-modal {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.70rem 1.7rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    letter-spacing: 0.08rem;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+#btn-spell-modal:hover {
+    background: var(--gold);
+    color: var(--card-bg);
+    box-shadow: 0 0 22px rgba(201,162,39,0.35);
+}
+
