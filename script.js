@@ -106,3 +106,82 @@ modalOverlay.addEventListener('click', function(event){
     }
 })
 
+const SPELLS = [
+    { id: 'classic',
+      icon: '📜',
+      name: 'Clássico',
+      focus: 25,
+      pause: 5, 
+      desc: 'O feitiço tradicional dos magos'
+    },
+
+    { id: 'quick',
+      icon: '⚡',
+      name: 'Rápido',
+      focus: 15,
+      pause: 5,
+      desc: 'Para conjurações rápidas e eficazes'
+    },
+
+    { id: 'long',
+      icon: '🔮',
+      name: 'Longo',
+      focus: 30,
+      pause: 10,
+      desc: 'Rituais poderosos exigem mais tempo'
+    }
+];
+
+let activeSpell = SPELLS[0];
+
+function makeSpellCard(spell) {
+    const div = document.createElement('div');
+    div.className = 'spell-card'
+    div.dataset.id = spell.id;
+
+    if (spell.id === activeSpell.id) {
+        div.classList.add('active');
+    }
+
+    div.innerHTML = `
+        <span class="spell-icon">${spell.icon}</span>
+        <h3>${spell.name}</h3>
+        <p class="spell-time">${spell.focus} min de foco · ${spell.pause} min de pausa</p>
+        <p class="spell-desc">${spell.desc}</p>
+    `;
+
+    div.addEventListener('click', function() {
+        selectSpell(spell);
+    });
+
+    return div;
+}
+
+function selectSpell(spell) {
+    activeSpell = spell;
+
+    clearInterval(intervalId);
+    isRunning = false;
+    isFocus = true;
+    timeLeft = spell.focus * 60
+    totalTime = spell.focus * 60
+
+    timerDisplay.textContent = formatTime(timeLeft);
+    sessionLabel.textContent = 'Sessão de Foco'
+    progressFill.style.width = '100%';
+
+    document.querySelectorAll('.spell-card').forEach(function(card) {
+        card.classList.toggle('active', card.dataset.id === spell.id);
+    });
+
+    closeModal();
+}
+
+function renderSpells() {
+    SPELLS.forEach(function(spell) {
+        modalSpellsList.appendChild(makeSpellCard(spell));
+        desktopSpellsList.appendChild(makeSpellCard(spell));
+    });
+}
+
+renderSpells();
