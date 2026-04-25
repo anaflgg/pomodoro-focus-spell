@@ -79,8 +79,8 @@ function resetTimer() {
     clearInterval(intervalId);
     isRunning = false;
     isFocus = true;
-    timeLeft = 25 * 60;
-    totalTime = 25 * 60;
+    timeLeft  = activeSpell.focus * 60;
+    totalTime = activeSpell.focus * 60; 
     timerDisplay.textContent = formatTime(timeLeft);
     sessionLabel.textContent = 'Sessão de Foco';
     progressFill.style.width = '100%';
