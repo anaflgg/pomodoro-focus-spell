@@ -31,6 +31,37 @@ body {
     overflow-x: hidden;
 }
 
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle  {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0%   {
+    transform: translateY(0) scale(1);     
+    opacity: 0;
+}
+    8%   {
+    opacity: 0.8;
+}
+    88%  {
+    opacity: 0.3;
+}
+    100% {
+    transform: translateY(-110vh) scale(0.3); opacity: 0;
+}
+}
+
 .card {
     position: relative;
     z-index: 1;

@@ -185,3 +185,29 @@ function renderSpells() {
 }
 
 renderSpells();
+
+function createParticles() {
+    const container = document.getElementById('particles');
+
+    for (let i = 0; i < 70; i++) {
+
+        const p = document.createElement('div');
+        p.className = 'particle';
+
+        const size = Math.random() * 4 + 1.5;
+
+        const color = Math.random() > 0.5 ? '#c9a227' : '#7b2ff7';
+
+        p.style.width  = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left   = Math.random() * 100 + '%'; 
+        p.style.top    = Math.random() * 100 + '%'; 
+        p.style.background        = color;
+        p.style.animationDuration = (Math.random() * 14 + 8) + 's';  
+        p.style.animationDelay    = (Math.random() * -20) + 's';
+
+        container.appendChild(p);
+    }
+}
+
+createParticles();
