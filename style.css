@@ -71,6 +71,7 @@ body {
     max-width: 460px;
     padding: 2.5rem 2rem 2rem;
     box-shadow: 0 0 60px rgba(201,162,39,0.10), 0 0 120px rgba(123,47,247,0.08), inset 0 1px 0 rgba(201,162,39,0.12);
+    background: var(--card-bg);
 }
 
 .card-header {
@@ -293,11 +294,11 @@ body {
 }
 
 .spell-time {
-      font-family: var(--font-title);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 0.3rem;
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
 }
 
 .spell-desc {
@@ -371,10 +372,10 @@ body {
     display: none;
 }
 
-/*.card-divider {
+.card-divider {
     display: none;
     border: none;
-}*/
+}
 
 @media (min-width: 768px) {
     body {
@@ -414,6 +415,7 @@ body {
         display: flex;
         flex-direction: column;
         align-items: center;
+        min-width: 0
     }
 
     .timer-circle {
@@ -435,9 +437,18 @@ body {
         font-size: 4.2rem;
     }
 
-    /*.card-divider {
-        display: block;
-    }*/
+    .card-divider {
+      display: block;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: stretch;
+      background: linear-gradient(to bottom,
+      transparent 0%,
+      rgba(123,47,247,0.55) 20%,
+      rgba(123,47,247,0.55) 80%,
+      transparent 100%
+    );
+}
 
     .desktop-spells {
         display: flex;
