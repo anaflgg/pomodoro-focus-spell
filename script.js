@@ -36,6 +36,13 @@ function formatTime(seconds) {
 function startTimer() {
     if (isRunning) return;
     isRunning = true;
+
+    sessionLabel.textContent = isFocus ? 'Sessão de Foco' : 'Pausa Mágica';
+
+    btnStart.classList.add('btn-primary');
+    btnPause.classList.remove('btn-primary');
+    btnPause.innerHTML = '<span class="btn-icon">⏸</span> Pausar';
+
     
     intervalId = setInterval(function(){
         timeLeft--;
@@ -73,6 +80,11 @@ function pauseTimer() {
     if (!isRunning) return;
     clearInterval(intervalId);
     isRunning = false;
+    sessionLabel.textContent = 'Pausa Mágica...';
+
+    btnStart.classList.remove('btn-primary');
+    btnPause.classList.add('btn-primary');
+    btnPause.innerHTML = '<span class="btn-icon">⏸</span> Pausado';
 }
 
 function resetTimer() {
@@ -85,10 +97,6 @@ function resetTimer() {
     sessionLabel.textContent = 'Sessão de Foco';
     progressFill.style.width = '100%';
 }
-
-btnStart.addEventListener('click', startTimer);
-btnPause.addEventListener('click', pauseTimer);
-btnReset.addEventListener('click', resetTimer);
 
 function openModal() {
     modalOverlay.classList.add('open');
@@ -214,3 +222,24 @@ createParticles();
 
 let completedSessions = parseInt(localStorage.getItem('focusSpellSessions')) || 0;
 sessionCount.textContent = `Sessões completas: ${completedSessions} 🧙`;
+
+function popButton(btn) {
+    btn.classList.remove('btn-pop');
+    void btn.offsetWidth;           
+    btn.classList.add('btn-pop');
+}
+
+btnStart.addEventListener('click', function() {
+    popButton(btnStart);
+    startTimer();
+});
+
+btnPause.addEventListener('click', function() {
+    popButton(btnPause);
+    pauseTimer();
+});
+
+btnReset.addEventListener('click', function() {
+    popButton(btnReset);
+    resetTimer();
+});

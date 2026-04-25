@@ -379,6 +379,16 @@ body {
     border: none;
 }
 
+@keyframes btnPop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(0.92); }
+    100% { transform: scale(1); }
+}
+
+.btn-pop {
+    animation: btnPop 0.2s ease-out;
+}
+
 @media (min-width: 768px) {
     body {
         padding: 2rem;
@@ -450,7 +460,7 @@ body {
       rgba(123,47,247,0.55) 80%,
       transparent 100%
     );
-}
+    }
 
     .desktop-spells {
         display: flex;
@@ -460,7 +470,7 @@ body {
         align-self: start;
     }
 
-     .desktop-spells h2 {
+    .desktop-spells h2 {
         font-family: var(--font-display);
         color: var(--gold);
         font-size: 1.05rem;
@@ -468,7 +478,10 @@ body {
         margin-bottom: 1.2rem;
         letter-spacing: 0.05em;
         text-shadow: 0 0 20px rgba(201,162,39,0.3);
-      }
+    }
     
+    #btn-pause {
+       min-width: 120px;
+    }
 }
 
