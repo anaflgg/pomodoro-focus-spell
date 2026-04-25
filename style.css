@@ -237,7 +237,8 @@ body {
 }
 
 .btn-primary {
-    border-color: var(--gold); color: var(--gold);
+    border-color: var(--gold);
+    color: var(--gold);
 }
 
 .btn-primary:hover {

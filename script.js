@@ -178,6 +178,11 @@ function selectSpell(spell) {
     sessionLabel.textContent = 'Sessão de Foco'
     progressFill.style.width = '100%';
 
+    btnStart.classList.remove('btn-primary');
+    btnPause.classList.remove('btn-primary');
+    btnPause.innerHTML = '<span class="btn-icon">⏸</span> Pausar';
+    btnPause.style.minWidth = '';
+
     document.querySelectorAll('.spell-card').forEach(function(card) {
         card.classList.toggle('active', card.dataset.id === spell.id);
     });
