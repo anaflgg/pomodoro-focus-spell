@@ -11,46 +11,42 @@
   <!--
   <div class="toast" id="toast">✨ Sessão completa!</div>-->
 
-  <div class="card">
-    <header class="card-header">
-      <span class="header-icon">⚔️</span>
-      <h1>The Focus Spell</h1>
-      <p class="subtitle">Concentre sua magia</p>
-      <button id="btn-spell-modal">✦ Escolha seu Feitiço</button>
-    </header>
-
-    <main class="card-main">
-      <div class="timer-wrapper">
-        <div class="timer-circle">
-          <span class="timer-display" id="timer-display">25:00</span>
+  <div class="card-wrapper">
+    <div class="card">
+      <header class="card-header">
+        <span class="header-icon">⚔️</span>
+        <h1>The Focus Spell</h1>
+        <p class="subtitle">Concentre sua magia</p>
+        <button id="btn-spell-modal">✦ Escolha seu Feitiço</button>
+      </header>
+      <main class="card-main">
+        <div class="timer-wrapper">
+          <div class="timer-circle">
+            <span class="timer-display" id="timer-display">25:00</span>
+          </div>
+          <span class="session-label" id="session-label">Sessão de Foco</span>
         </div>
-        <span class="session-label" id="session-label">Sessão de Foco</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary" id="btn-start">
+            <span class="btn-icon">▶</span> Conjurar
+          </button>
+          <button class="btn" id="btn-pause">
+            <span class="btn-icon">⏸</span> Pausar
+          </button>
+          <button class="btn" id="btn-reset">
+            <span class="btn-icon">↺</span> Reiniciar
+          </button>
+        </div>
+        <p class="session-count" id="session-count">Sessões completas: 0 🧙</p>
+      </main>
+      <div class="card-divider"></div>
+      <div class="desktop-spells" id="desktop-col">
+        <h2>Escolha seu Feitiço</h2>
+        <div class="spells-list" id="desktop-spells-list"></div>
       </div>
-
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
-
-      <div class="controls">
-        <button class="btn btn-primary" id="btn-start">
-          <span class="btn-icon">▶</span> Conjurar
-        </button>
-        <button class="btn" id="btn-pause">
-          <span class="btn-icon">⏸</span> Pausar
-        </button>
-        <button class="btn" id="btn-reset">
-          <span class="btn-icon">↺</span> Reiniciar
-        </button>
-      </div>
-
-      <p class="session-count" id="session-count">Sessões completas: 0 🧙</p>
-    </main>
-
-    <div class="card-divider"></div>
-
-    <div class="desktop-spells" id="desktop-col">
-      <h2>Escolha seu Feitiço</h2>
-      <div class="spells-list" id="desktop-spells-list"></div>
     </div>
   </div>
 
