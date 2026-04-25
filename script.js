@@ -25,7 +25,6 @@ let isRunning = false;
 let intervalId = null;
 let timeLeft = 25 * 60;
 let totalTime = 25 * 60;
-let completedSessions = 0;
 
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
@@ -52,6 +51,7 @@ function startTimer() {
 
             if (isFocus) {
                 completedSessions++;
+                localStorage.setItem('focusSpellSessions', completedSessions);
                 sessionCount.textContent = `Sessões completas: ${completedSessions} 🧙`;
                 isFocus = false;
                 timeLeft = 5 * 60;
@@ -211,3 +211,6 @@ function createParticles() {
 }
 
 createParticles();
+
+let completedSessions = parseInt(localStorage.getItem('focusSpellSessions')) || 0;
+sessionCount.textContent = `Sessões completas: ${completedSessions} 🧙`;
