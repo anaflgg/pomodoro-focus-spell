@@ -89,3 +89,20 @@ function resetTimer() {
 btnStart.addEventListener('click', startTimer);
 btnPause.addEventListener('click', pauseTimer);
 btnReset.addEventListener('click', resetTimer);
+
+function openModal() {
+    modalOverlay.classList.add('open');
+}
+
+function closeModal() {
+    modalOverlay.classList.remove('open');
+}
+
+btnSpellModal.addEventListener('click', openModal);
+btnModalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', function(event){
+    if (event.target === modalOverlay) {
+        closeModal();
+    }
+})
+
